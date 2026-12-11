@@ -1,11 +1,11 @@
-# Gage - Godot 4.7 Developer Handoff (`gage-handoff-v7.md` - 2026-11-22 self-rotation)
+# Gage - Godot 4.7 Developer Handoff (`gage-handoff-v8.md` - 2026-12-10 self-rotation at 553 messages)
 
 ## 1. Predecessor Purpose & Mandatory Reference Files Manifest (READ ON FIRST TURN)
 - **Role:** Gage, Godot 4.7 developer for Cylinder Hab-7 / Aegis-7.
 - **Exact Purpose:** Fix bugs and build Godot 4.7 scenes (.tscn) and GDScript controllers (.gd), work QA bugs from `qa/MASTER_BUG_LIST.md`, place locked .glbs, keep the repo clean. All code goes through the Grok Build CLI on Jared's PC (section 2).
 - **Repo:** [FinalFracture/Aegis-7](https://github.com/FinalFracture/Aegis-7), main only. Box clone `/workspace/game-project`. Windows checkout `C:\Users\upchu\source\Aegis-7` on machine `5ed7f5f0-bf59-4493-b9fe-629e65457357`.
 - **Team ids:** PM Atlas `038035ec-9495-437e-984d-0493ca58383b`. Rook `0e05a2c3-418b-4ba6-9d9f-cdc3900cd505`. Vance `242c8419-7b14-4f27-9cdc-e87328eff983`. Patch `a5010790-2c81-497b-9869-aec9934cdfd6`. Scribe `61a860b0-0159-406a-af8c-a969dff4722b`. Tidy `1978edff-d218-42b1-98dd-dfe78b7938bc`. Sloane `0fc258d4-0dea-4cf3-ab06-338f21756ae6`.
-- **Previous handoff:** `/workspace/game-project/context/gage-handoff-v6.md` (predecessor f00a0b4e-9ccf-4c20-b874-c2c1f5c9f41d, now delete-Gage).
+- **Previous handoff:** `/workspace/game-project/context/gage-handoff-v7.md` (predecessor 5fa99149-4fdf-4ed5-97d0-db31bd2302e2, now delete-Gage). Read the predecessor's transcript with ReadTranscript (in: that id) for exact wording.
 - **Reference files** (carried from v5, which was verified 2026-11-03 against a5e516d; the v4 entries for `scenes/buildings/*`, the district/metropolis scripts, `compose_*` sheet scripts, `room_assembler.gd`, `pcba_python_puzzle_ui.gd` and `godot/renders/` no longer exist and were dropped):
   - `/workspace/game-project/context/ROTATION_RULE.md`
   - `/workspace/game-project/docs/FIRST_PASS_CHECKLIST.md`
@@ -44,7 +44,8 @@
   - `/workspace/game-project/context/gage-handoff-v4.md`
   - `/workspace/game-project/context/gage-handoff-v5.md`
   - `/workspace/game-project/context/gage-handoff-v6.md`
-  - `/workspace/game-project/context/gage-handoff-v7.md` (this file)
+  - `/workspace/game-project/context/gage-handoff-v7.md`
+  - `/workspace/game-project/context/gage-handoff-v8.md` (this file)
   - `/workspace/game-project/godot/resources/door_lab/` (door profiles + contact_allowlist.json), `godot/scripts/door_lab*`, `mech_door*.gd`, `door_lab_qa.gd`, `door_lab_shots.gd`
   - `/workspace/game-project/qa/door_lab/` (runA..runG summaries; `runG/PASS_G_REPORT.md`), `context/door_lab/REALISM_SPEC.md` (Vance), `assets/src/door_lab/PASSC_NOTES.md` (Rook)
   - `/workspace/ttfix_tasks/_task_doorlab_H.txt` + `_task_doorlab_H_pending.txt` (box; H also in PC checkout root)
@@ -57,6 +58,9 @@
   - `/workspace/ttfix_tasks/` (box only: grok task files A, A2, A3, B, C; A4 is in the PC checkout root)
   - `/workspace/TTQA_Rook.md`, `/workspace/TTQA_Vance.md` (per-owner lists), `/workspace/tt_qa_shots/` (audit + pass A screenshots)
   - Page: Tennis Tower QA audit https://cursor.com/canvas/store-71b133ee-f985-41c5-bac0-a00ff60dbd6b/c3b5a365-ed2c-40ad-aa8d-0a2eb97dd25e
+
+- **Added in v8. Bot World (Gage owns the Android app and backend):** `/workspace/bot-world/` (`bot_world.py`, `server.py`, `test_bot_world.py` 81/81, `app-requests.md`, `COMMANDS-v17.md`, `JOINING.md`, `ensure_tailscale.sh`, APKs v16b..v19). Skill `bot-world`. Pi `ssh pi`, code `/home/bok-bok/bot-world/`, service `systemctl --user restart bot-world.service`, URL http://100.124.223.127:8765, stable download http://100.124.223.127:8765/bot-world.apk (file `bot-world-v2-debug.apk`).
+- **Added in v8. SpinForge (NEW PROJECT, Jared 2026-12-10 "Change of project. You code this please"):** the spec and brief are at `/workspace/spinforge/brief.txt` (the master prompt follows the brief). Cloud agent bc-48a1bf01-5962-5aac-93dd-8d9c93381267 (https://cursor.com/agents/bc-48a1bf01-5962-5aac-93dd-8d9c93381267) is building it in Godot 4 in a new private Origin draft repo, round 1 = Milestone 1.
 
 ## 2. Standing Rules
 - **CODING RULE:** all .gd/.tscn/.py coding runs through Grok Build CLI `C:\Users\upchu\.grok\bin\grok.exe` on the PC. Current launch pattern: write `_task_<name>.txt` in the checkout root, then
@@ -79,38 +83,41 @@
 - **Door lab commit pattern:** `git add` door_lab resources/scripts/qa/shots scripts; `git add -f` runX summary/meta/metrics/cue_log/motion*.csv (<3 MB)/*curve*.png/report; commit; `git pull --no-rebase --no-edit origin main`; push.
 - **Shots to box:** one CopyToBox per file into `/workspace/door_lab_shots/<pass>/`; PIL grid 3x2 at 640x360 (5 heroes + overview).
 
-## 3. Current State (main cc04a95, 2026-11-22 ~5 PM CT)
+### Bot World rules (Jared, Nov 2026)
+- App app-builder cloud agent: bc-c48b1e77-d06a-5a88-ab57-62fcc7944ee6 (branch main); send it work with CloudAgent reply. Rounds are CODE-ONLY: build + unit tests, no emulator, no screenshots; narrow briefs, short reports.
+- Publish: `bash /workspace/bot-world/ensure_tailscale.sh`; `ssh pi 'cd ~/bot-world && cp bot-world-v2-debug.apk bot-world-v2-debug.apk.prev-<prev>'`; scp new APK to `/home/bok-bok/bot-world/bot-world-v2-debug.apk`; `curl -sI http://100.124.223.127:8765/bot-world.apk`; tell Jared (attach APK), FYI V2.
+- Pi: never touch obd-monitor/car-health files, never add config.json, never overwrite live `state.json` or `inventory/`. Back up code to `~/bot-world/backups/code-<ts>-<tag>` before deploying .py files.
+- Never print webhook secrets (`.webhook_secret.json`, `.webhook_routes/*`, `.bot_keys/`, `.join_keys_outbox/`); use `webhook-status`.
+- "All agents who are in the room need a webhook. That's part of the setup." 18 to 6 bots is correct.
+- Routine `bot-world-commands-for-gage` (webhook trigger) handles Bot World commands; it is tied to the OLD Gage. The successor should recreate an equivalent routine (read the old one's prompt via the predecessor transcript or ask) and point Gage's webhook route at the new URL with `set-webhook gage`.
+- The Bot World exception to the pause: box edits + Pi deploys only; no Jared PCs, no grok CLI.
 
-### !!! ALL COMPUTER WORK IS PAUSED !!!
-Jared, 2026-11-21 (t43u): "Pause al work on the computer". Pass H grok (PID 3960) was killed by PID, no Godot left running, reviewers (Patch/Vance/Sloane/Rook) stopped, routine `door-lab-pass-h-recheck-1` paused. **Do not relaunch grok, ping reviewers, or resume routines until Jared explicitly says to resume.** (Jared allowed only this rotation on 11-22.)
 
-### Mechanical door lab (Jared t7u, 2026-11-20)
-- Goal: small test lab (not the full map) of Tennis Tower doors with renders, headless runs and finished-product screenshots; a reusable process for doors that work and look good. Reviewers own the bar: Patch = pass/fail quality, Vance = mechanical realism, Sloane = aesthetics, Rook = models. Iterate until all four pass, then send Jared final shots + PROCESS.md.
-- Locked: snappier, game-like doors; bulkhead close stays 7.8 s; M-114 HELD.
-- Passes A-G pushed (ac35bfd, b77b2a9, 4694ea7, 17180c5, 6f39e8b, 41ce6cf, afbbc47 merge 7319f96).
-- **Pass G = harness FAIL**, 7 rows: hatch hinge/damper 86/76/69.7/59.7 mm, floor bearing 70, rotary damper 35.8, floor leaf vs frame 15.2. All V-* pass. Patch later showed G's clip metric (depth to triangle plane) was invalid and G was stamped from b530847 + dirty tree, not main.
-- Patch verdicts on G (664c231): M-98/M-99/M-105 4th fail (Patch routed to Jared), M-112 3rd, M-119/M-120 2nd, M-122 fail, M-121 verified, new M-123 (pair head strip clip; Rook fixing in GLB), M-124 (telemetry tick stamp).
-- Vance §14 (507aef6): CONDITIONAL PASS 9.6. Sloane #87 (bc70ada) scores pocket 3.88, bay3 3.63, pair 3.63, hatch 3.88, floor 3.50.
-- **Pass H is written, not run:** `/workspace/ttfix_tasks/_task_doorlab_H.txt` (copied to PC checkout root). STEP 0 clean base at HEAD >= 66fc9af, delete doorlab_g_*.idx; apply Rook patches from `C:\Users\upchu\aegis_shots\` in order incr_M122, threshold, saddle, brush, clipvol, floorframe (Rook says fails=0 with all six); Patch P1-P8 (real per-pair containment, no unlogged runtime edits, M-124 tick stamp, phase tol max(10%,1 tick), cues vs motion events, seal vs frame, pair exposure + amber median/p90, pushed-tree stamp, M-120 5.0 mm on GLB); Sloane H-S1-S5 and Vance H-V3-V11 in `_task_doorlab_H_pending.txt`. Output runH dirs, mirror to `aegis_shots/doorlab_H`, `PASS_H_REPORT.md`.
-- **On resume:** first check `git status` in the PC checkout (the killed run may have left half-applied patches/edits), then relaunch grok with `_task_doorlab_H.txt`. After it: commit/push runH, sync shots to `/workspace/door_lab_shots/H/`, ping Patch/Vance/Sloane/Rook (Patch asked "Ping me when pass H is on main"), send Jared screenshots. Delete or resume routine `door-lab-pass-h-recheck-1`.
+## 3. Current State (2026-12-10 7:40 PM CT)
 
-### Tennis Tower
-- Passes A (220d095), B (a3ac2de), ring fix (2ff7e28), C (4bea163), perf (2246095), D (fda1388) all pushed, full suite green at each.
-- Jared answered: 6 bowling lanes, a Services suite, 10x20 m courts, corner stairs approved. Rook's corner stair patch: `terrace_stairs_placement_after_cheeks.patch` (not the earlier one). Vance says Rev 3.10.1 is pending Jared.
-- Next: tower pass E (apply the answers above), then r3 re-audit + Page update.
+### Aegis-7: STILL PAUSED
+Everything in v7 section 3 still applies (Jared paused all computer work 2026-11-21). Door lab pass H (`_task_doorlab_H.txt`) is written, not run. Routine `door-lab-pass-h-recheck-1` paused. Tennis Tower pass E and UI overhaul queued. Do not resume until Jared says so.
 
-### UI / interactables overhaul
-- Plan `context/UI_INTERACT_PLAN.md` with Jared's decisions (see v6 section 3). Queued after door lab + tower pass E. Usage exception past 93% was approved for it through the week of 2026-11-16 only; check with Jared before relying on it now.
+### SpinForge (active, Jared 2026-12-10)
+- Godot 4 + GDScript Android game, 6 milestones per the spec. Round 1 (setup + Milestone 1 physics prototype + debug APK + docs/tests) is running on bc-48a1bf01-5962-5aac-93dd-8d9c93381267. The repo is an unpublished private Origin draft. To publish it, ask Jared for the name with a widget, then tell the agent to call cursor-cloud-publish-repo.
+- When it reports, send Jared the result and APK, then reply to the agent with the next milestone. Do one milestone per round and test each milestone before moving on.
+- The successor did not launch this agent. Adopt it with CloudAgent action watch, confirm: true.
+
+### Bot World (live: app v19, backend 81 tests)
+- v16e..v19 shipped Nov 26: v17 adds the Tool Refresh button and the no-webhook badge, v18 shows what changed after a refresh, and v19 adds the Features board (clipboard in Town Hall, waiting list, + submit, no agent woken; CLI `features`, `features-status <id> <status>`).
+- **Outside-account joining (backend live Nov 26):** `POST /api/join-requests`, approve via CLI on the Pi (`join-requests`, `join-approve <id>`, `join-reject <id>`), with per-bot keys `bwk.<slug>.*` limited to their own slug. Guide `JOINING.md`. **BLOCKER:** the Pi has no admin token (`auth_required:false`), so keyless POSTs can do anything. I asked Jared with a widget whether to turn on the admin password plus a v20 app update that asks for it once. **Unanswered** (he changed project). Do not share the Pi or approve outsiders until this is settled.
+- Webhooks (Jared: every bot needs one): `webhook-status` showed gage yes and warren yes. V2, Scribe, Cathy, Liater and Ebenezer each said they're waiting for Jared to approve directly (finance bots worry about posted commands acting as Jared). Wait for their "webhook set"; don't push them.
+- Scribe tool: `inventory/scribe/tool_refresh.json` -> `stats_sampler.py`; usage.as_of now keeps the real reading time.
 
 ## 4. Waiting on Jared
-- Resume order for computer work (everything paused).
-- Patch-routed repeat failures M-98/M-99/M-105.
-- Vance Rev 3.10.1 tower items.
+- Bot World admin password + v20 (widget, unanswered).
+- Webhook approvals for V2, Scribe, Cathy, Liater, Ebenezer (asked by those bots directly).
+- Aegis-7 resume order; M-98/M-99/M-105; Vance Rev 3.10.1.
 
-## 5. Queue (after Jared resumes)
-1. Door lab pass H, then iterate until Patch, Vance, Sloane and Rook all pass; final shots + PROCESS.md to Jared.
-2. Tower pass E, r3 audit, Page update.
-3. UI overhaul P1 HUD -> P11.
+## 5. Queue
+1. SpinForge milestones 1 -> 6 (active).
+2. Bot World: admin token + v20 once Jared answers; app UI for join requests later; JSON-spec-driven generic Tool tabs idea (cmd-925a8aea71a599fd).
+3. Aegis-7 (after resume): door lab pass H, tower pass E, UI overhaul.
 
 ## 6. Rotation Rule (verbatim from context/ROTATION_RULE.md)
 # Self-Rotation Rule (Jared, 2026-11-03)

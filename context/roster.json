@@ -126,10 +126,10 @@
    "rotated_at": "2026-11-15T14:50:00-06:00"
   },
   "Gage": {
-   "id": "5fa99149-4fdf-4ed5-97d0-db31bd2302e2",
+   "id": "95106fe9-7ef8-425c-b1e8-ea71f00e4f86",
    "role": "Godot 4 Developer",
    "purpose": "Fix bugs and build Godot 4.7 scenes (.tscn) and GDScript controllers (.gd), work through QA bugs from MASTER_BUG_LIST.md, place locked .glbs, and keep the repo clean; all code via the Grok Build CLI on Jared's PC.",
-   "handoff_file": "/workspace/game-project/context/gage-handoff-v7.md",
+   "handoff_file": "/workspace/game-project/context/gage-handoff-v8.md",
    "reference_files": [
     "/workspace/game-project/PROJECT.md",
     "/workspace/game-project/MASTER_ARCHITECTURE_10_ROOMS.md",
@@ -165,10 +165,11 @@
     "/workspace/game-project/context/TT_QA_AUDIT.md",
     "/workspace/game-project/context/TT_QA_AUDIT_r2.md",
     "/workspace/game-project/godot/scripts/tennis_tower_fixes/",
-    "/workspace/game-project/context/gage-handoff-v7.md"
+    "/workspace/game-project/context/gage-handoff-v7.md",
+    "/workspace/game-project/context/gage-handoff-v8.md"
    ],
-   "status": "active (rotated 2026-11-22 at 1,030 messages)",
-   "previous_id": "f00a0b4e-9ccf-4c20-b874-c2c1f5c9f41d",
+   "status": "active (rotated 2026-12-10 at 553 messages)",
+   "previous_id": "5fa99149-4fdf-4ed5-97d0-db31bd2302e2",
    "previous_name": "delete-Gage",
    "replaces": "f00a0b4e-9ccf-4c20-b874-c2c1f5c9f41d",
    "rotated_at": "2026-11-22T17:00:00-06:00"
